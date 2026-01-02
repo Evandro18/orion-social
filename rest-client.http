@@ -1,0 +1,171 @@
+### REST Client for Posts API
+### Make sure the server is running on http://localhost:3000
+
+@baseUrl = http://localhost:3000
+@contentType = application/json
+@userId = user-123
+@correlationId = corr-456
+
+### Get all posts
+GET {{baseUrl}}/posts
+Content-Type: {{contentType}}
+x-user-id: {{userId}}
+x-correlation-id: {{correlationId}}
+
+###
+
+### Get post by ID (replace {id} with actual post ID)
+GET {{baseUrl}}/posts/{id}
+Content-Type: {{contentType}}
+x-user-id: {{userId}}
+x-correlation-id: {{correlationId}}
+
+###
+
+### Create a new post
+POST {{baseUrl}}/posts
+Content-Type: {{contentType}}
+x-user-id: {{userId}}
+x-correlation-id: {{correlationId}}
+
+{
+  "title": "My First Post",
+  "content": "This is the content of my first post. It's really interesting!"
+}
+
+###
+
+### Create another post
+POST {{baseUrl}}/posts
+Content-Type: {{contentType}}
+x-user-id: {{userId}}
+x-correlation-id: {{correlationId}}
+
+{
+  "title": "Second Post",
+  "content": "This is my second post with some different content."
+}
+
+###
+
+### Update a post (replace {id} with actual post ID)
+PUT {{baseUrl}}/posts/{id}
+Content-Type: {{contentType}}
+x-user-id: {{userId}}
+x-correlation-id: {{correlationId}}
+
+{
+  "title": "Updated Post Title",
+  "content": "This is the updated content of the post."
+}
+
+###
+
+### Update only title (replace {id} with actual post ID)
+PUT {{baseUrl}}/posts/{id}
+Content-Type: {{contentType}}
+x-user-id: {{userId}}
+x-correlation-id: {{correlationId}}
+
+{
+  "title": "Only Title Updated"
+}
+
+###
+
+### Update only content (replace {id} with actual post ID)
+PUT {{baseUrl}}/posts/{id}
+Content-Type: {{contentType}}
+x-user-id: {{userId}}
+x-correlation-id: {{correlationId}}
+
+{
+  "content": "Only content was updated, title remains the same."
+}
+
+###
+
+### Delete a post (replace {id} with actual post ID)
+DELETE {{baseUrl}}/posts/{id}
+Content-Type: {{contentType}}
+x-user-id: {{userId}}
+x-correlation-id: {{correlationId}}
+
+###
+
+### Test with invalid data - missing title
+POST {{baseUrl}}/posts
+Content-Type: {{contentType}}
+x-user-id: {{userId}}
+x-correlation-id: {{correlationId}}
+
+{
+  "content": "This post is missing a title"
+}
+
+###
+
+### Test with invalid data - missing content
+POST {{baseUrl}}/posts
+Content-Type: {{contentType}}
+x-user-id: {{userId}}
+x-correlation-id: {{correlationId}}
+
+{
+  "title": "This post is missing content"
+}
+
+###
+
+### Test with empty body
+POST {{baseUrl}}/posts
+Content-Type: {{contentType}}
+x-user-id: {{userId}}
+x-correlation-id: {{correlationId}}
+
+{
+}
+
+###
+
+### Get non-existent post
+GET {{baseUrl}}/posts/00000000-0000-0000-0000-000000000000
+Content-Type: {{contentType}}
+x-user-id: {{userId}}
+x-correlation-id: {{correlationId}}
+
+###
+
+### Update non-existent post
+PUT {{baseUrl}}/posts/00000000-0000-0000-0000-000000000000
+Content-Type: {{contentType}}
+x-user-id: {{userId}}
+x-correlation-id: {{correlationId}}
+
+{
+  "title": "This won't work"
+}
+
+###
+
+### Delete non-existent post
+DELETE {{baseUrl}}/posts/00000000-0000-0000-0000-000000000000
+Content-Type: {{contentType}}
+x-user-id: {{userId}}
+x-correlation-id: {{correlationId}}
+
+###
+
+### Test with different user ID
+GET {{baseUrl}}/posts
+Content-Type: {{contentType}}
+x-user-id: user-789
+x-correlation-id: corr-999
+
+###
+
+### Test with missing headers (should use defaults: anonymous user, generated correlationId)
+GET {{baseUrl}}/posts
+Content-Type: {{contentType}}
+
+###

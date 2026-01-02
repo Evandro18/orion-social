@@ -1,0 +1,27 @@
+{
+  "name": "decorators-example",
+  "version": "1.0.0",
+  "description": "Node.js TypeScript template with Fastify, decorators, and dependency injection",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "nodemon --watch src --ext ts --exec ts-node src/main.ts",
+    "build": "tsc",
+    "start": "node dist/main.js"
+  },
+  "keywords": ["nodejs", "typescript", "fastify", "decorators"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.38.5",
+    "fastify": "^4.24.3",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "@types/pg": "^8.10.9",
+    "nodemon": "^3.0.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
+
